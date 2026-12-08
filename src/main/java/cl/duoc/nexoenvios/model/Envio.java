@@ -17,7 +17,7 @@ public abstract class Envio {
     public String getCodigoSeguimiento(){return codigoSeguimiento;}
     public void setCodigoSeguimiento(String codigoSeguimiento){
         if (codigoSeguimiento == null || codigoSeguimiento.isBlank()){
-            throw new IllegalArgumentException("El codigo no puede estar vacio.....")
+            throw new IllegalArgumentException("El codigo no puede estar vacio.....");
         }
         this.codigoSeguimiento = codigoSeguimiento.trim();
     }
