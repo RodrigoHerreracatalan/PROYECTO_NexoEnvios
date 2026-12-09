@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.nexoenvios.controller.MainController"
+      spacing="12" prefWidth="1060" prefHeight="580" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="NexoEnvíos — Gestión de Envíos y Despachos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Panel de registro / detalle rápido -->
+        <VBox spacing="10" prefWidth="360" minWidth="360">
+            <Label text="Datos del envío" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="128"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Código (ENV-...)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: ENV-103280" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Tipo de envío" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipoEnvio" promptText="Seleccione" maxWidth="Infinity"
+                          onAction="#onTipoEnvioChanged" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Cliente (RUT)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCliente" promptText="Seleccione cliente" maxWidth="Infinity"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Peso (kg)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPeso" promptText="0.1 a 50 kg" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Destino" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbDestino" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha envío" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaEnvio" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Envío Estándar" style="-fx-font-weight: bold;"/>
+            <GridPane fx:id="gpEstandar" hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="128"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Embalaje" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEmbalaje" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkRequiereFirma" text="Requiere firma en recepción"/>
+
+            <Separator/>
+            <Label text="Envío Express" style="-fx-font-weight: bold;"/>
+            <GridPane fx:id="gpExpress" hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="128"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Franja horaria" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbFranjaHoraria" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Prioridad (1-3)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbPrioridad" promptText="1 a 3" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkGarantia" text="Incluye garantía (+$2.500)"/>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnGuardar" text="Guardar envío" defaultButton="true"
+                        prefWidth="135" onAction="#onGuardar"/>
+                <Button fx:id="btnCancelar" text="Limpiar / Cancelar" onAction="#onCancelar"/>
+                <Button fx:id="btnNuevoCliente" text="+ Cliente" onAction="#onNuevoCliente"/>
+            </HBox>
+        </VBox>
+
+        <!-- Búsqueda, filtro por tipo (I3) y tabla (RF2, RF3, R1) -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Código ENV-... o dato de cliente"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Label text="Tipo:" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="165"/>
+            </HBox>
+
+            <TableView fx:id="tablaEnvios" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="115"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="165"/>
+                    <TableColumn fx:id="colDestino" text="Destino" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colCosto" text="Costo envío" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button fx:id="btnAvanzarEstado" text="Avanzar estado" onAction="#onAvanzarEstado"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes y validación -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
