@@ -4,5 +4,5 @@ public interface Garantia {
 
     boolean isTieneGarantia();
 
-    void setTieneGarantia(boolean garantiaEncontrada);
+    void setTieneGarantia(boolean tieneGarantia);
 }

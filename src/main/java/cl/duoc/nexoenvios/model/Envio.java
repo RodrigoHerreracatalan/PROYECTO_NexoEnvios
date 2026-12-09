@@ -6,18 +6,22 @@ public abstract class Envio {
     private double pesoKg;
     private String destino;
     private String fechaEnvio;
+    private String estadoEnvio;
 
     protected Envio(String codigoSeguimiento, double pesoKg, String destino, String fechaEnvio) {
         setCodigoSeguimiento(codigoSeguimiento);
         setPesoKg(pesoKg);
         setDestino(destino);
         setFechaEnvio(fechaEnvio);
+        this.estadoEnvio = "En bodega";
     }
 
     public String getCodigoSeguimiento(){return codigoSeguimiento;}
-    public void setCodigoSeguimiento(String codigoSeguimiento){
-        if (codigoSeguimiento == null || codigoSeguimiento.isBlank()){
-            throw new IllegalArgumentException("El codigo no puede estar vacio.....");
+    public void setCodigoSeguimiento(String codigoSeguimiento) {
+        if (codigoSeguimiento == null || codigoSeguimiento.isBlank()) {
+            throw new IllegalArgumentException("El codigo de seguimiento no puede estar vacio.");
+        } else if (!codigoSeguimiento.trim().matches("ENV-\\d{6}")) {
+            throw new IllegalArgumentException("El codigo debe tener el formato ENV- seguido de 6 digitos.");
         }
         this.codigoSeguimiento = codigoSeguimiento.trim();
     }
@@ -53,11 +57,37 @@ public abstract class Envio {
         this.fechaEnvio = fechaEnvio.trim();
     }
 
+    public String getEstadoEnvio() { return estadoEnvio; }
+    public void setEstadoEnvio(String estadoEnvio) {
+        if (estadoEnvio == null || estadoEnvio.isBlank()) {
+            throw new IllegalArgumentException("El estado no puede estar vacio.");
+        } else if (!estadoEnvio.trim().equalsIgnoreCase("En Bodega")
+                && !estadoEnvio.trim().equalsIgnoreCase("En Ruta")
+                && !estadoEnvio.trim().equalsIgnoreCase("Entregado")) {
+            throw new IllegalArgumentException("El estado debe ser exactamente  En Bodega, En Ruta o Entregado.");
+        }
+        this.estadoEnvio = estadoEnvio.trim();
+    }
+
+    public boolean actualizarEstadoEnvio() {
+        if (this.estadoEnvio.equalsIgnoreCase("En Bodega")) {
+            this.estadoEnvio = "En Ruta";
+            return true;
+        } else if (this.estadoEnvio.equalsIgnoreCase("En Ruta")) {
+            this.estadoEnvio = "Entregado";
+            return true;
+        }
+        return false; // Si ya esta Entregado, no avanza mas
+    }
+
     //Registrar Estandar o Express
     public abstract String getTipo();
 
     //Calcular el costo del envio para los paquetes
     public abstract double calcularCostoEnvio();
+
+    // Mostrar el resumen del envio
+    public abstract String resumenEnvio();
 
 
 
