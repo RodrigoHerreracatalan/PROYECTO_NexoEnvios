@@ -1,5 +1,6 @@
 package cl.duoc.nexoenvios.dao;
 
+<<<<<<< HEAD
 import cl.duoc.nexoenvios.conexion.ConexionBD;
 import cl.duoc.nexoenvios.model.Cliente;
 import cl.duoc.nexoenvios.model.Envio;
@@ -534,4 +535,7 @@ public class MySqlEnvioDAO implements EnvioDAO {
     }
 
     private record EstadoInfo(int idEstado, String descripcion, int orden) {}
+=======
+public class MySqlEnvioDAO {
+>>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
 }

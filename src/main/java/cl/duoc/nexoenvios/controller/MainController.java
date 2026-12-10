@@ -1,6 +1,12 @@
 package cl.duoc.nexoenvios.controller;
 
+<<<<<<< HEAD
 import cl.duoc.nexoenvios.dao.*;
+=======
+import cl.duoc.nexoenvios.dao.ClienteDAO;
+import cl.duoc.nexoenvios.dao.EnvioDAO;
+import cl.duoc.nexoenvios.dao.PersistenciaException;
+>>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
 import cl.duoc.nexoenvios.model.Cliente;
 import cl.duoc.nexoenvios.model.Envio;
 import cl.duoc.nexoenvios.model.EnvioEstandar;
@@ -26,10 +32,16 @@ import java.util.Optional;
 
 public class MainController {
 
+<<<<<<< HEAD
 
     // DAO
     private final EnvioDAO envioDAO = new MySqlEnvioDAO();
     private final ClienteDAO clienteDAO = new MySqlClienteDAO();
+=======
+    // DAO
+    private EnvioDAO envioDAO;
+    private ClienteDAO clienteDAO;
+>>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
 
     // Formulario principal
     @FXML private TextField txtCodigo;
