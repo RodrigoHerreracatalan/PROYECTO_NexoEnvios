@@ -12,9 +12,9 @@ public class EnvioExpress extends Envio implements Garantia {
     private int nivelPrioridad;
     private boolean tieneGarantia;
 
-    public EnvioExpress(String codigoSeguimiento, double pesoKg, String destino, String fechaEnvio,
+    public EnvioExpress(String codigoSeguimiento, Cliente cliente, double pesoKg, String destino, String fechaEnvio,
                         String franjaHoraria, int nivelPrioridad, boolean tieneGarantia) {
-        super(codigoSeguimiento, pesoKg, destino, fechaEnvio);
+        super(codigoSeguimiento,cliente, pesoKg, destino, fechaEnvio);
         setFranjaHoraria(franjaHoraria);
         setNivelPrioridad(nivelPrioridad);
         setTieneGarantia(tieneGarantia);
@@ -34,7 +34,7 @@ public class EnvioExpress extends Envio implements Garantia {
         this.franjaHoraria = franjaHoraria.trim();
     }
 
-    public int getNivelPrioridad() {
+    public int getPrioridad() {
         return nivelPrioridad;
     }
 
@@ -57,7 +57,7 @@ public class EnvioExpress extends Envio implements Garantia {
 
     @Override
     public String getTipo() {
-        return TIPO;
+        return "Express";
     }
 
     @Override
@@ -92,7 +92,7 @@ public class EnvioExpress extends Envio implements Garantia {
                 + " | Franja: " + franjaHoraria
                 + " | Prioridad: " + nivelPrioridad
                 + " | Garantía: " + textoGarantia
-                + " | Estado: " + getEstadoEnvio()
+                + " | Estado: " + getEstado()
                 + " | Costo: $" + calcularCostoEnvio();
     }
 }

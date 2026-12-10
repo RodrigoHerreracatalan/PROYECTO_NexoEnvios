@@ -7,9 +7,11 @@ public abstract class Envio {
     private String destino;
     private String fechaEnvio;
     private String estadoEnvio;
+    private Cliente cliente;
 
-    protected Envio(String codigoSeguimiento, double pesoKg, String destino, String fechaEnvio) {
+    protected Envio(String codigoSeguimiento,Cliente cliente, double pesoKg, String destino, String fechaEnvio) {
         setCodigoSeguimiento(codigoSeguimiento);
+        setCliente(cliente);
         setPesoKg(pesoKg);
         setDestino(destino);
         setFechaEnvio(fechaEnvio);
@@ -57,8 +59,8 @@ public abstract class Envio {
         this.fechaEnvio = fechaEnvio.trim();
     }
 
-    public String getEstadoEnvio() { return estadoEnvio; }
-    public void setEstadoEnvio(String estadoEnvio) {
+    public String getEstado() { return estadoEnvio; }
+    public void setEstado(String estadoEnvio) {
         if (estadoEnvio == null || estadoEnvio.isBlank()) {
             throw new IllegalArgumentException("El estado no puede estar vacio.");
         } else if (!estadoEnvio.trim().equalsIgnoreCase("En Bodega")
@@ -78,6 +80,15 @@ public abstract class Envio {
             return true;
         }
         return false; // Si ya esta Entregado, no avanza mas
+    }
+    public Cliente getCliente(){
+        return cliente;
+    }
+    public void setCliente(Cliente cliente){
+        if (cliente == null){
+            throw new IllegalArgumentException("El envio debe estar asociado a un cliente");
+        }
+        this.cliente = cliente;
     }
 
     //Registrar Estandar o Express

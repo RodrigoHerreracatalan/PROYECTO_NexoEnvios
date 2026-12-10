@@ -33,7 +33,7 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
-                <Label text="Código (ENV-...)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label  text="Código (ENV-...)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                 <TextField fx:id="txtCodigo" promptText="Ej: ENV-103280" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                 <Label text="Tipo de envío" GridPane.rowIndex="1" GridPane.columnIndex="0"/>

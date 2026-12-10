@@ -10,9 +10,9 @@ public class EnvioEstandar extends Envio {
     private String tipoEmbalaje;
     private boolean firmaRecepcion;
 
-    public EnvioEstandar(String codigoSeguimiento, double pesoKg, String destino, String fechaEnvio,
+    public EnvioEstandar(String codigoSeguimiento, Cliente cliente, double pesoKg, String destino, String fechaEnvio,
                          String tipoEmbalaje, boolean firmaRecepcion) {
-        super(codigoSeguimiento, pesoKg, destino, fechaEnvio);
+        super(codigoSeguimiento, cliente,  pesoKg, destino, fechaEnvio);
         setTipoEmbalaje(tipoEmbalaje);
         setFirmaRecepcion(firmaRecepcion);
     }
@@ -42,7 +42,7 @@ public class EnvioEstandar extends Envio {
 
     @Override
     public String getTipo() {
-        return TIPO;
+        return "Estándar";
     }
 
     @Override
@@ -71,7 +71,7 @@ public class EnvioEstandar extends Envio {
                 + " | Fecha: " + getFechaEnvio()
                 + " | Embalaje: " + tipoEmbalaje
                 + " | Firma: " + firma
-                + " | Estado: " + getEstadoEnvio()
+                + " | Estado: " + getEstado()
                 + " | Costo: $" + calcularCostoEnvio();
     }
 }
