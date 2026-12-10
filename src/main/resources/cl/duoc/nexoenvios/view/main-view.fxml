@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
@@ -26,7 +25,6 @@
 
     <HBox spacing="16" VBox.vgrow="ALWAYS">
 
-        <!-- Panel de registro / detalle rápido -->
         <VBox spacing="10" prefWidth="360" minWidth="360">
             <Label text="Datos del envío" style="-fx-font-weight: bold;"/>
             <GridPane hgap="10" vgap="8">
@@ -52,9 +50,6 @@
                 <Label text="Destino" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                 <ComboBox fx:id="cbDestino" promptText="Seleccione" maxWidth="Infinity"
                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-
-                <Label text="Fecha envío" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="dpFechaEnvio" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
             </GridPane>
 
             <Separator/>
@@ -98,7 +93,7 @@
             </HBox>
         </VBox>
 
-        <!-- Búsqueda, filtro por tipo (I3) y tabla (RF2, RF3, R1) -->
+
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label text="Buscar:" style="-fx-font-weight: bold;"/>
@@ -128,6 +123,6 @@
         </VBox>
     </HBox>
 
-    <!-- Área de mensajes y validación -->
+
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>
