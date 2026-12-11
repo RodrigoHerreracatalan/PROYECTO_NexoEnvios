@@ -1,5 +1,7 @@
 package cl.duoc.nexoenvios.model;
 
+import java.util.Objects;
+
 public class Cliente {
 
     private String rut;
@@ -18,13 +20,12 @@ public class Cliente {
 
     public void setRut(String rut) {
         if (rut == null || rut.isBlank()) {
-            throw new IllegalArgumentException("El RUT no puede estar vacio");
+            throw new IllegalArgumentException("El RUT no puede estar vacío.");
         }
-        String limpio = rut.trim().toUpperCase();
-        if (!limpio.matches("\\d{7,8}-[0-9K]")) {
-            throw new IllegalArgumentException("El RUT debe tener formato 12345678-9 (sin puntos y con guion).");
+        if (!rut.trim().matches("\\d{7,8}-[\\dkK]")) {
+            throw new IllegalArgumentException("El RUT debe tener formato 12345678-9.");
         }
-        this.rut = limpio;
+        this.rut = rut.trim().toUpperCase();
     }
 
     public String getNombre() {
@@ -33,7 +34,7 @@ public class Cliente {
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
         }
         this.nombre = nombre.trim();
     }
@@ -44,13 +45,27 @@ public class Cliente {
 
     public void setTelefono(String telefono) {
         if (telefono == null || telefono.isBlank()) {
-            throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
+            throw new IllegalArgumentException("El teléfono no puede estar vacío.");
         }
         this.telefono = telefono.trim();
     }
 
     @Override
     public String toString() {
-        return rut + " - " + nombre;
+        return nombre + " (" + rut + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Cliente cliente = (Cliente) o;
+        return Objects.equals(rut, cliente.rut);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(rut);
     }
 }
+
