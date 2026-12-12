@@ -96,11 +96,10 @@ public class MainController {
     private void cargarOpcionesComboBox() {
         cbTipoEnvio.setItems(FXCollections.observableArrayList("Estándar", "Express"));
         cbDestino.setItems(FXCollections.observableArrayList("Santiago", "Region"));
-        cbEmbalaje.setItems(FXCollections.observableArrayList("Caja Estándar", "Bolsa Segura", "Reforzado"));
+        cbEmbalaje.setItems(FXCollections.observableArrayList("Sobre", "Caja pequeña", "Caja mediana"));
         cbFranjaHoraria.setItems(FXCollections.observableArrayList(
-                "Mañana (09:00-13:00)",
-                "Tarde (14:00-18:00)",
-                "Noche (19:00-22:00)"
+                "Mañana (9:00 - 10:30)",
+                "Tarde (12:00 - 18:00) "
         ));
         cbPrioridad.setItems(FXCollections.observableArrayList(1, 2, 3));
 
@@ -197,7 +196,7 @@ public class MainController {
         txtNombre.setPromptText("Nombre completo");
 
         TextField txtTelefono = new TextField();
-        txtTelefono.setPromptText("Ej: +56912345678");
+        txtTelefono.setPromptText("Ej: 912345678");
 
         panel.add(new Label("RUT:"), 0, 0);
         panel.add(txtRut, 1, 0);

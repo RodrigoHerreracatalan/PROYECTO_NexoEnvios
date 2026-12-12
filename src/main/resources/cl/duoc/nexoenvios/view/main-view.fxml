@@ -15,11 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-<<<<<<< HEAD
       fx:controller="cl.duoc.nexoenvios.controller.MainController"
-=======
-      fx:controller="cl.nexoenvios.controller.MainController"
->>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
       spacing="12" prefWidth="1060" prefHeight="580" style="-fx-font-size: 13px;">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
@@ -37,11 +33,8 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
-<<<<<<< HEAD
                 <Label text="Código (ENV-...)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-=======
                 <Label  text="Código (ENV-...)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
->>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
                 <TextField fx:id="txtCodigo" promptText="Ej: ENV-103280" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                 <Label text="Tipo de envío" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
@@ -58,12 +51,9 @@
                 <Label text="Destino" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                 <ComboBox fx:id="cbDestino" promptText="Seleccione" maxWidth="Infinity"
                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-<<<<<<< HEAD
 
                 <Label text="Fecha envío" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                 <TextField fx:id="txtFecha" promptText="dd/MM/aa (Ej: 10/12/26)" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-=======
->>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
             </GridPane>
 
             <Separator/>

@@ -27,8 +27,8 @@ public class EnvioExpress extends Envio implements Garantia {
     public void setFranjaHoraria(String franjaHoraria) {
         if (franjaHoraria == null || franjaHoraria.isBlank()) {
             throw new IllegalArgumentException("La franja horaria no puede estar vacía.");
-        } else if (!franjaHoraria.trim().equalsIgnoreCase("Mañana")
-                && !franjaHoraria.trim().equalsIgnoreCase("Tarde")) {
+        } else if (!franjaHoraria.trim().equalsIgnoreCase("Mañana (9:00 - 10:30)")
+                && !franjaHoraria.trim().equalsIgnoreCase("Tarde (12:00 - 18:00)")) {
             throw new IllegalArgumentException("La franja horaria debe ser Mañana o Tarde.");
         }
         this.franjaHoraria = franjaHoraria.trim();

@@ -1,6 +1,5 @@
 package cl.duoc.nexoenvios.dao;
 
-<<<<<<< HEAD
 import cl.duoc.nexoenvios.conexion.ConexionBD;
 import cl.duoc.nexoenvios.model.Cliente;
 import cl.duoc.nexoenvios.model.Envio;
@@ -152,6 +151,9 @@ public class MySqlEnvioDAO implements EnvioDAO {
             }
 
         } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new IllegalArgumentException("No se pueden repetir los códigos de envío.");
+            }
             throw new PersistenciaException("No fue posible guardar el envío en la base de datos.", e);
         }
     }
@@ -534,8 +536,6 @@ public class MySqlEnvioDAO implements EnvioDAO {
         return sinTildes.toLowerCase();
     }
 
-    private record EstadoInfo(int idEstado, String descripcion, int orden) {}
-=======
-public class MySqlEnvioDAO {
->>>>>>> badbd5dbb1663be6957b2e9e2ba6ea4152d99c84
+    private record EstadoInfo(int idEstado, String descripcion, int orden) {
+    }
 }
